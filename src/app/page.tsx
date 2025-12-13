@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -67,15 +68,24 @@ const initialSummaryState = {
   error: null,
 };
 
-function AppContent() {
-  const [document, setDocument] = React.useState<{ name: string; } | null>(null);
-  const [summaryState, formAction, isSummaryPending] = React.useActionState(getSummaryAction, initialSummaryState);
-  const [isGeneratingFlashcards, setIsGeneratingFlashcards] = React.useState(false);
-  const [flashcards, setFlashcards] = React.useState<FlashcardType[]>([]);
-  const [isEditingSummary, setIsEditingSummary] = React.useState(false);
-  const [editableSummary, setEditableSummary] = React.useState("");
-  const [textContent, setTextContent] = React.useState("");
-
+function AppContent({
+    document,
+    summaryState,
+    isSummaryPending,
+    flashcards,
+    editableSummary,
+    textContent,
+    isEditingSummary,
+    isGeneratingFlashcards,
+    setDocument,
+    formAction,
+    setFlashcards,
+    setEditableSummary,
+    setIsEditingSummary,
+    setTextContent,
+    setIsGeneratingFlashcards,
+    resetState,
+}) {
   const { toast } = useToast();
 
   React.useEffect(() => {
@@ -95,7 +105,7 @@ function AppContent() {
         description: summaryState.error,
       });
     }
-  }, [summaryState, toast, document]);
+  }, [summaryState, toast, document, setDocument, setEditableSummary]);
 
   const handleGenerateFlashcards = async () => {
     if (!summaryState.summary) return;
@@ -120,17 +130,6 @@ function AppContent() {
     } finally {
       setIsGeneratingFlashcards(false);
     }
-  };
-
-  const resetState = () => {
-    setDocument(null);
-    summaryState.summary = null;
-    summaryState.error = null;
-    summaryState.message = "";
-    setFlashcards([]);
-    setEditableSummary("");
-    setIsEditingSummary(false);
-    setTextContent("");
   };
   
   const handleSummaryEdit = () => {
@@ -394,7 +393,24 @@ export default function StudyWisePage() {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <AppContent />
+        <AppContent
+            document={document}
+            summaryState={summaryState}
+            isSummaryPending={isSummaryPending}
+            flashcards={flashcards}
+            editableSummary={editableSummary}
+            textContent={textContent}
+            isEditingSummary={isEditingSummary}
+            isGeneratingFlashcards={isGeneratingFlashcards}
+            setDocument={setDocument}
+            formAction={formAction}
+            setFlashcards={setFlashcards}
+            setEditableSummary={setEditableSummary}
+            setIsEditingSummary={setIsEditingSummary}
+            setTextContent={setTextContent}
+            setIsGeneratingFlashcards={setIsGeneratingFlashcards}
+            resetState={resetState}
+        />
       </SidebarInset>
     </SidebarProvider>
   );
