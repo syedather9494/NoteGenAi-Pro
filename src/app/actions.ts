@@ -47,12 +47,10 @@ export async function getStudyGuideAction(
   try {
     if (pdfFile && pdfFile.size > 0) {
         textContent = await getTextFromPdf(pdfFile);
-    } else if (!textContent) {
-        textContent = MOCK_PDF_CONTENT;
     }
 
     if (!textContent) {
-        return { message: "error", error: "No content to generate a study guide from." };
+      return { message: "error", error: "No content to generate a study guide from." };
     }
 
     const result = await generateStudyGuide({
@@ -108,8 +106,6 @@ export async function getQuizAction(
   try {
     if (pdfFile && pdfFile.size > 0) {
         textContent = await getTextFromPdf(pdfFile);
-    } else if (!textContent) {
-        textContent = MOCK_PDF_CONTENT;
     }
     
     if (!textContent) {
