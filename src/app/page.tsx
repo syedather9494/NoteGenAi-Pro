@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useFormStatus, useActionState } from "react";
+import { useActionState } from "react";
 import {
   BookCopy,
   FileText,
@@ -12,7 +12,6 @@ import {
   Plus,
   Settings,
   Trash2,
-  UploadCloud,
   User,
   Wand2,
   X,
@@ -44,8 +43,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Progress } from "@/components/ui/progress";
 import {
   Select,
   SelectContent,
@@ -63,12 +60,12 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getSummaryAction, getFlashcardsAction } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import type { Flashcard as FlashcardType } from "@/lib/types";
 import { Flashcard } from "@/components/flashcard";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { SubmitButton } from "@/components/submit-button";
 
 const initialSummaryState = {
   message: "",
@@ -78,8 +75,6 @@ const initialSummaryState = {
 
 function AppContent() {
   const [document, setDocument] = React.useState<{ name: string; } | null>(null);
-  const [uploadProgress, setUploadProgress] = React.useState(0);
-  const [isUploading, setIsUploading] = React.useState(false);
   const [summaryState, formAction] = useActionState(getSummaryAction, initialSummaryState);
   const [isGeneratingFlashcards, setIsGeneratingFlashcards] = React.useState(false);
   const [flashcards, setFlashcards] = React.useState<FlashcardType[]>([]);
@@ -108,21 +103,6 @@ function AppContent() {
     }
   }, [summaryState, toast, document]);
 
-  const handleFileUpload = () => {
-    setIsUploading(true);
-    const interval = setInterval(() => {
-      setUploadProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setIsUploading(false);
-          setDocument({ name: "Introduction to Biology.pdf" });
-          return 100;
-        }
-        return prev + 10;
-      });
-    }, 200);
-  };
-
   const handleGenerateFlashcards = async () => {
     if (!summaryState.summary) return;
     setIsGeneratingFlashcards(true);
@@ -150,7 +130,6 @@ function AppContent() {
 
   const resetState = () => {
     setDocument(null);
-    setUploadProgress(0);
     summaryState.summary = null;
     summaryState.error = null;
     summaryState.message = "";
@@ -203,66 +182,37 @@ function AppContent() {
             <Card className="w-full max-w-lg shadow-lg">
               <CardHeader className="text-center">
                  <div className="mx-auto bg-secondary p-3 rounded-full w-fit">
-                  <FileText className="w-8 h-8 text-primary" />
+                  <Type className="w-8 h-8 text-primary" />
                 </div>
                 <CardTitle className="mt-4">Get Started</CardTitle>
                 <CardDescription>
-                  Choose an option below to generate your study notes.
+                  Enter some text below to generate your study notes.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <Tabs defaultValue="upload" className="w-full">
-                  <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger value="upload">
-                      <UploadCloud className="mr-2 h-4 w-4" />
-                      Upload
-                    </TabsTrigger>
-                    <TabsTrigger value="text">
-                      <Type className="mr-2 h-4 w-4" />
-                      Text
-                    </TabsTrigger>
-                  </TabsList>
-                  <TabsContent value="upload">
-                    <div className="text-center py-8">
-                      {isUploading ? (
-                        <div className="space-y-2">
-                          <Progress value={uploadProgress} />
-                          <p className="text-sm text-muted-foreground">Processing your document...</p>
-                        </div>
-                      ) : (
-                         <div className="border-2 border-dashed border-muted-foreground/30 rounded-lg p-12 flex flex-col items-center gap-4">
-                            <p className="text-sm text-muted-foreground">Upload your course notes to get started.</p>
-                            <Button onClick={handleFileUpload}>Upload Document</Button>
-                         </div>
-                      )}
+                <form action={handleTextSubmit} className="space-y-4 pt-4">
+                    <Textarea
+                      name="textContent"
+                      value={textContent}
+                      onChange={(e) => setTextContent(e.target.value)}
+                      placeholder="Paste your text here to generate a summary..."
+                      className="min-h-[150px] text-base"
+                      required
+                    />
+                    <div className="flex flex-col sm:flex-row items-center gap-4">
+                        <Select name="mood" defaultValue="Super Simple" required>
+                            <SelectTrigger className="w-full sm:w-[200px]">
+                            <SelectValue placeholder="Select a mood" />
+                            </SelectTrigger>
+                            <SelectContent>
+                            <SelectItem value="Funny">Funny</SelectItem>
+                            <SelectItem value="Super Simple">Super Simple</SelectItem>
+                            <SelectItem value="Ultra Serious">Ultra Serious</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        <SubmitButton />
                     </div>
-                  </TabsContent>
-                  <TabsContent value="text">
-                    <form action={handleTextSubmit} className="space-y-4 pt-4">
-                        <Textarea
-                          name="textContent"
-                          value={textContent}
-                          onChange={(e) => setTextContent(e.target.value)}
-                          placeholder="Paste your text here to generate a summary..."
-                          className="min-h-[150px] text-base"
-                          required
-                        />
-                        <div className="flex flex-col sm:flex-row items-center gap-4">
-                            <Select name="mood" defaultValue="Super Simple" required>
-                                <SelectTrigger className="w-full sm:w-[200px]">
-                                <SelectValue placeholder="Select a mood" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                <SelectItem value="Funny">Funny</SelectItem>
-                                <SelectItem value="Super Simple">Super Simple</SelectItem>
-                                <SelectItem value="Ultra Serious">Ultra Serious</SelectItem>
-                                </SelectContent>
-                            </Select>
-                            <SubmitButton />
-                        </div>
-                    </form>
-                  </TabsContent>
-                </Tabs>
+                </form>
               </CardContent>
             </Card>
           </div>
@@ -376,20 +326,6 @@ function AppContent() {
         )}
       </main>
     </div>
-  );
-}
-
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" disabled={pending} className="w-full sm:w-auto">
-      {pending ? (
-        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-      ) : (
-        <Lightbulb className="mr-2 h-4 w-4" />
-      )}
-      Generate Notes
-    </Button>
   );
 }
 
