@@ -12,6 +12,7 @@ import {
   ClipboardList,
   GraduationCap
 } from "lucide-react";
+import { useTheme } from "next-themes";
 import {
   Sidebar,
   SidebarContent,
@@ -33,6 +34,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 function AppContent() {
+  const { setTheme, theme } = useTheme();
+
   return (
     <div className="flex flex-col h-full">
       <header className="p-6 border-b">
@@ -49,8 +52,8 @@ function AppContent() {
                 <CardContent className="space-y-4">
                     <div className="space-y-2">
                         <Label htmlFor="theme">Theme</Label>
-                        <Select defaultValue="system">
-                            <SelectTrigger id="theme">
+                        <Select value={theme} onValueChange={setTheme}>
+                            <SelectTrigger id="theme" className="w-[180px]">
                                 <SelectValue placeholder="Select theme" />
                             </SelectTrigger>
                             <SelectContent>
@@ -63,7 +66,7 @@ function AppContent() {
                      <div className="space-y-2">
                         <Label htmlFor="language">Language</Label>
                         <Select defaultValue="en">
-                            <SelectTrigger id="language">
+                            <SelectTrigger id="language" className="w-[180px]">
                                 <SelectValue placeholder="Select language" />
                             </SelectTrigger>
                             <SelectContent>
