@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,32 +9,32 @@ body {
 
 @layer base {
   :root {
-    --background: 0 0% 8%;
-    --foreground: 120 100% 95%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
 
-    --card: 0 0% 12%;
-    --card-foreground: 120 100% 95%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
 
-    --popover: 0 0% 8%;
-    --popover-foreground: 120 100% 95%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
 
     --primary: 120 60% 50%;
-    --primary-foreground: 0 0% 100%;
+    --primary-foreground: 0 0% 98%;
 
-    --secondary: 120 20% 20%;
-    --secondary-foreground: 120 100% 95%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
 
-    --muted: 120 15% 15%;
-    --muted-foreground: 120 20% 70%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
 
-    --accent: 120 50% 60%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 120 25% 30%;
-    --input: 120 25% 30%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
     --ring: 120 60% 50%;
     
     --chart-1: 120 70% 50%;
@@ -44,13 +45,13 @@ body {
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 8%;
-    --sidebar-foreground: 120 100% 95%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 9%;
     --sidebar-primary: 120 60% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 120 20% 20%;
-    --sidebar-accent-foreground: 120 100% 95%;
-    --sidebar-border: 120 25% 30%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 0 0% 94%;
+    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-border: 0 0% 89.8%;
     --sidebar-ring: 120 60% 50%;
   }
 
