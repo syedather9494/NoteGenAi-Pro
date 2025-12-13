@@ -34,11 +34,17 @@ export async function getSummaryAction(
   if (!mood) {
     return { message: "error", error: "Mood is required." };
   }
+  
+  const textContent = formData.get("textContent") as string;
+  const contentToSummarize = textContent || MOCK_PDF_CONTENT;
+
+  if (!contentToSummarize) {
+    return { message: "error", error: "No content to summarize." };
+  }
 
   try {
-    // In a real app, you would get the PDF content from storage based on a file ID.
     const result = await summarizePdfContent({
-      pdfContent: MOCK_PDF_CONTENT,
+      textContent: contentToSummarize,
       mood: mood,
     });
     if (!result || !result.summary) {

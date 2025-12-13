@@ -16,6 +16,7 @@ import {
   User,
   Wand2,
   X,
+  Type,
 } from "lucide-react";
 import {
   Sidebar,
@@ -62,6 +63,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getSummaryAction, getFlashcardsAction } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import type { Flashcard as FlashcardType } from "@/lib/types";
@@ -83,12 +85,16 @@ function AppContent() {
   const [flashcards, setFlashcards] = React.useState<FlashcardType[]>([]);
   const [isEditingSummary, setIsEditingSummary] = React.useState(false);
   const [editableSummary, setEditableSummary] = React.useState("");
+  const [textContent, setTextContent] = React.useState("");
 
   const { toast } = useToast();
 
   React.useEffect(() => {
     if (summaryState.message === 'success' && summaryState.summary) {
       setEditableSummary(summaryState.summary);
+      if(!document){
+        setDocument({ name: "Your Text Summary" });
+      }
       toast({
         title: "Summary Generated!",
         description: "Your notes are ready to be reviewed.",
@@ -100,7 +106,7 @@ function AppContent() {
         description: summaryState.error,
       });
     }
-  }, [summaryState, toast]);
+  }, [summaryState, toast, document]);
 
   const handleFileUpload = () => {
     setIsUploading(true);
@@ -151,6 +157,7 @@ function AppContent() {
     setFlashcards([]);
     setEditableSummary("");
     setIsEditingSummary(false);
+    setTextContent("");
   };
   
   const handleSummaryEdit = () => {
@@ -171,6 +178,11 @@ function AppContent() {
   const handleUpdateFlashcard = (id: string, question: string, answer: string) => {
     setFlashcards(flashcards.map(fc => fc.id === id ? {...fc, question, answer} : fc));
   }
+  
+  const handleTextSubmit = (formData: FormData) => {
+    formData.set('textContent', textContent);
+    formAction(formData);
+  };
 
   return (
     <div className="flex flex-col h-full">
@@ -188,31 +200,70 @@ function AppContent() {
       <main className="flex-1 overflow-y-auto p-4 md:p-8">
         {!document ? (
           <div className="flex items-center justify-center h-full">
-            <Card className="w-full max-w-lg text-center shadow-lg">
-              <CardHeader>
-                <div className="mx-auto bg-secondary p-3 rounded-full w-fit">
-                  <UploadCloud className="w-8 h-8 text-primary" />
+            <Card className="w-full max-w-lg shadow-lg">
+              <CardHeader className="text-center">
+                 <div className="mx-auto bg-secondary p-3 rounded-full w-fit">
+                  <FileText className="w-8 h-8 text-primary" />
                 </div>
-                <CardTitle className="mt-4">Upload your PDF</CardTitle>
+                <CardTitle className="mt-4">Get Started</CardTitle>
                 <CardDescription>
-                  Drag and drop your file here, or click to browse.
+                  Choose an option below to generate your study notes.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                {isUploading ? (
-                  <div className="space-y-2">
-                    <Progress value={uploadProgress} />
-                    <p className="text-sm text-muted-foreground">Processing your document...</p>
-                  </div>
-                ) : (
-                  <div className="border-2 border-dashed border-muted-foreground/30 rounded-lg p-12">
-                     <Button onClick={handleFileUpload}>Upload Document</Button>
-                  </div>
-                )}
+                <Tabs defaultValue="upload" className="w-full">
+                  <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="upload">
+                      <UploadCloud className="mr-2 h-4 w-4" />
+                      Upload
+                    </TabsTrigger>
+                    <TabsTrigger value="text">
+                      <Type className="mr-2 h-4 w-4" />
+                      Text
+                    </TabsTrigger>
+                  </TabsList>
+                  <TabsContent value="upload">
+                    <div className="text-center py-8">
+                      {isUploading ? (
+                        <div className="space-y-2">
+                          <Progress value={uploadProgress} />
+                          <p className="text-sm text-muted-foreground">Processing your document...</p>
+                        </div>
+                      ) : (
+                         <div className="border-2 border-dashed border-muted-foreground/30 rounded-lg p-12 flex flex-col items-center gap-4">
+                            <p className="text-sm text-muted-foreground">Upload your course notes to get started.</p>
+                            <Button onClick={handleFileUpload}>Upload Document</Button>
+                         </div>
+                      )}
+                    </div>
+                  </TabsContent>
+                  <TabsContent value="text">
+                    <form action={handleTextSubmit} className="space-y-4 pt-4">
+                        <Textarea
+                          name="textContent"
+                          value={textContent}
+                          onChange={(e) => setTextContent(e.target.value)}
+                          placeholder="Paste your text here to generate a summary..."
+                          className="min-h-[150px] text-base"
+                          required
+                        />
+                        <div className="flex flex-col sm:flex-row items-center gap-4">
+                            <Select name="mood" defaultValue="Super Simple" required>
+                                <SelectTrigger className="w-full sm:w-[200px]">
+                                <SelectValue placeholder="Select a mood" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                <SelectItem value="Funny">Funny</SelectItem>
+                                <SelectItem value="Super Simple">Super Simple</SelectItem>
+                                <SelectItem value="Ultra Serious">Ultra Serious</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <SubmitButton />
+                        </div>
+                    </form>
+                  </TabsContent>
+                </Tabs>
               </CardContent>
-              <CardFooter className="text-xs text-muted-foreground">
-                <p>Upload your course notes, textbook chapters, or articles to get started.</p>
-              </CardFooter>
             </Card>
           </div>
         ) : (
