@@ -6,16 +6,13 @@ import {
   BookCopy,
   FileText,
   Lightbulb,
-  Loader2,
   LogOut,
-  Pencil,
-  Plus,
   Settings,
-  Trash2,
   User,
-  Wand2,
-  X,
-  Type,
+  LayoutDashboard,
+  History,
+  ClipboardList,
+  GraduationCap
 } from "lucide-react";
 import {
   Sidebar,
@@ -32,291 +29,72 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   Card,
-  CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
-import { Textarea } from "@/components/ui/textarea";
 import AppLogo from "@/components/app-logo";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-import { getSummaryAction, getFlashcardsAction } from "@/app/actions";
-import { useToast } from "@/hooks/use-toast";
-import type { Flashcard as FlashcardType } from "@/lib/types";
-import { Flashcard } from "@/components/flashcard";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { SubmitButton } from "@/components/submit-button";
+import Link from "next/link";
 
-const initialSummaryState = {
-  message: "",
-  summary: null,
-  error: null,
-};
 
-function AppContent({
-    document,
-    summaryState,
-    isSummaryPending,
-    flashcards,
-    editableSummary,
-    textContent,
-    isEditingSummary,
-    isGeneratingFlashcards,
-    setDocument,
-    formAction,
-    setFlashcards,
-    setEditableSummary,
-    setIsEditingSummary,
-    setTextContent,
-    setIsGeneratingFlashcards,
-    resetState,
-}) {
-  const { toast } = useToast();
+function DashboardCard({ icon, title, description, href }) {
+  return (
+    <Link href={href} className="block hover:bg-card/95 rounded-lg">
+      <Card className="h-full shadow-lg transition-shadow hover:shadow-xl">
+        <CardHeader className="flex flex-col items-center text-center">
+          <div className="mb-4 bg-secondary p-4 rounded-full">
+            {icon}
+          </div>
+          <CardTitle>{title}</CardTitle>
+          <CardDescription>{description}</CardDescription>
+        </CardHeader>
+      </Card>
+    </Link>
+  );
+}
 
-  React.useEffect(() => {
-    if (summaryState.message === 'success' && summaryState.summary) {
-      setEditableSummary(summaryState.summary);
-      if(!document){
-        setDocument({ name: "Your Text Summary" });
-      }
-      toast({
-        title: "Summary Generated!",
-        description: "Your notes are ready to be reviewed.",
-      });
-    } else if (summaryState.message === 'error') {
-      toast({
-        variant: "destructive",
-        title: "Uh oh! Something went wrong.",
-        description: summaryState.error,
-      });
+function AppContent() {
+  const cards = [
+    {
+      icon: <FileText className="w-8 h-8 text-primary" />,
+      title: "Text Summarizer",
+      description: "Condense any text into a concise summary.",
+      href: "/summarizer"
+    },
+    {
+      icon: <GraduationCap className="w-8 h-8 text-primary" />,
+      title: "Study Notes Generator",
+      description: "Create study notes from a PDF.",
+      href: "/study-notes"
+    },
+    {
+      icon: <BookCopy className="w-8 h-8 text-primary" />,
+      title: "Flashcard Generator",
+      description: "Create study flashcards from your notes.",
+      href: "/flashcards"
+    },
+    {
+      icon: <Lightbulb className="w-8 h-8 text-primary" />,
+      title: "Quiz Generator",
+      description: "Test your knowledge with AI-generated quizzes.",
+      href: "/quiz"
     }
-  }, [summaryState, toast, document, setDocument, setEditableSummary]);
-
-  const handleGenerateFlashcards = async () => {
-    if (!summaryState.summary) return;
-    setIsGeneratingFlashcards(true);
-    try {
-      const result = await getFlashcardsAction(summaryState.summary);
-      if (result.message === 'success' && result.flashcards) {
-        setFlashcards(result.flashcards.map((f, i) => ({ ...f, id: `fc-${i}` })));
-        toast({
-          title: "Flashcards Created!",
-          description: "Your new study set is ready.",
-        });
-      } else {
-        throw new Error(result.error || "Unknown error");
-      }
-    } catch (e: any) {
-      toast({
-        variant: "destructive",
-        title: "Flashcard Generation Failed",
-        description: e.message,
-      });
-    } finally {
-      setIsGeneratingFlashcards(false);
-    }
-  };
-  
-  const handleSummaryEdit = () => {
-    if(summaryState.summary) {
-        summaryState.summary = editableSummary;
-    }
-    setIsEditingSummary(false);
-    toast({
-        title: "Summary Updated",
-        description: "Your changes have been saved.",
-    });
-  }
-  
-  const handleDeleteFlashcard = (id: string) => {
-    setFlashcards(flashcards.filter(fc => fc.id !== id));
-  }
-
-  const handleUpdateFlashcard = (id: string, question: string, answer: string) => {
-    setFlashcards(flashcards.map(fc => fc.id === id ? {...fc, question, answer} : fc));
-  }
-  
-  const handleTextSubmit = (formData: FormData) => {
-    formData.set('textContent', textContent);
-    formAction(formData);
-  };
+  ];
 
   return (
     <div className="flex flex-col h-full">
-      <header className="flex items-center justify-between p-4 border-b">
-        <h1 className="text-xl font-semibold">
-          {document ? document.name : "Dashboard"}
-        </h1>
-        {document && (
-          <Button variant="ghost" size="sm" onClick={resetState}>
-            <Plus className="mr-2 h-4 w-4 rotate-45" />
-            New Document
-          </Button>
-        )}
+      <header className="p-6 border-b">
+        <h1 className="text-3xl font-bold">Dashboard</h1>
+        <p className="text-muted-foreground mt-1">Welcome back! Here are your AI-powered study tools.</p>
       </header>
-      <main className="flex-1 overflow-y-auto p-4 md:p-8">
-        {!document ? (
-          <div className="flex items-center justify-center h-full">
-            <Card className="w-full max-w-lg shadow-lg">
-              <CardHeader className="text-center">
-                 <div className="mx-auto bg-secondary p-3 rounded-full w-fit">
-                  <Type className="w-8 h-8 text-primary" />
-                </div>
-                <CardTitle className="mt-4">Get Started</CardTitle>
-                <CardDescription>
-                  Enter some text below to generate your study notes.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form action={handleTextSubmit} className="space-y-4 pt-4">
-                    <Textarea
-                      name="textContent"
-                      value={textContent}
-                      onChange={(e) => setTextContent(e.target.value)}
-                      placeholder="Paste your text here to generate a summary..."
-                      className="min-h-[150px] text-base"
-                      required
-                    />
-                    <div className="flex flex-col sm:flex-row items-center gap-4">
-                        <Select name="mood" defaultValue="Super Simple" required>
-                            <SelectTrigger className="w-full sm:w-[200px]">
-                            <SelectValue placeholder="Select a mood" />
-                            </SelectTrigger>
-                            <SelectContent>
-                            <SelectItem value="Funny">Funny</SelectItem>
-                            <SelectItem value="Super Simple">Super Simple</SelectItem>
-                            <SelectItem value="Ultra Serious">Ultra Serious</SelectItem>
-                            </SelectContent>
-                        </Select>
-                        <SubmitButton />
-                    </div>
-                </form>
-              </CardContent>
-            </Card>
-          </div>
-        ) : (
-          <div className="space-y-8">
-            <Card className="shadow-lg">
-              <CardHeader>
-                <div className="flex items-center gap-4">
-                  <FileText className="w-6 h-6 text-primary" />
-                  <CardTitle>Generated Summary</CardTitle>
-                </div>
-                <CardDescription>
-                  Choose a style for your notes and let our AI do the work.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                {!summaryState.summary ? (
-                  <form action={formAction} className="flex flex-col sm:flex-row items-center gap-4">
-                    <div className="w-full sm:w-auto flex-grow">
-                      <Select name="mood" defaultValue="Super Simple" required>
-                        <SelectTrigger className="w-full sm:w-[200px]">
-                          <SelectValue placeholder="Select a mood" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="Funny">Funny</SelectItem>
-                          <SelectItem value="Super Simple">Super Simple</SelectItem>
-                          <SelectItem value="Ultra Serious">Ultra Serious</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <SubmitButton />
-                  </form>
-                ) : (
-                    <div className="space-y-4">
-                      {isEditingSummary ? (
-                        <Textarea 
-                            value={editableSummary}
-                            onChange={(e) => setEditableSummary(e.target.value)}
-                            className="min-h-[200px] text-base"
-                        />
-                      ) : (
-                        <div className="prose prose-blue max-w-none text-foreground text-base leading-relaxed">
-                            {summaryState.summary.split('\n').map((line, index) => (
-                                <p key={index}>{line}</p>
-                            ))}
-                        </div>
-                      )}
-                      <div className="flex items-center gap-2">
-                        {isEditingSummary ? (
-                            <Button onClick={handleSummaryEdit}>Save Changes</Button>
-                        ) : (
-                            <Button variant="outline" size="sm" onClick={() => setIsEditingSummary(true)}>
-                                <Pencil className="mr-2 h-4 w-4" /> Edit
-                            </Button>
-                        )}
-                        <Button variant="destructive" size="sm" onClick={() => {
-                            summaryState.summary = null;
-                            setFlashcards([]);
-                        }}>
-                           <Trash2 className="mr-2 h-4 w-4" /> Delete
-                        </Button>
-                      </div>
-                    </div>
-                )}
-              </CardContent>
-              {summaryState.summary && (
-                  <CardFooter className="border-t pt-6">
-                      <Button onClick={handleGenerateFlashcards} disabled={isGeneratingFlashcards}>
-                          {isGeneratingFlashcards ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Wand2 className="mr-2 h-4 w-4"/>}
-                          Generate Flashcards
-                      </Button>
-                  </CardFooter>
-              )}
-            </Card>
-            
-            {flashcards.length > 0 && (
-                <Card className="shadow-lg">
-                    <CardHeader>
-                        <div className="flex items-center gap-4">
-                            <BookCopy className="w-6 h-6 text-primary"/>
-                            <CardTitle>Your Flashcards</CardTitle>
-                        </div>
-                        <CardDescription>Review your generated flashcards. Click to flip.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                       <Carousel 
-                          opts={{ align: "start" }} 
-                          className="w-full"
-                        >
-                        <CarouselContent>
-                          {flashcards.map((fc) => (
-                            <CarouselItem key={fc.id} className="md:basis-1/2 lg:basis-1/3">
-                              <div className="p-1 h-full">
-                                <Flashcard 
-                                  flashcard={fc}
-                                  onDelete={handleDeleteFlashcard}
-                                  onUpdate={handleUpdateFlashcard}
-                                />
-                              </div>
-                            </CarouselItem>
-                          ))}
-                        </CarouselContent>
-                        <CarouselPrevious className="hidden sm:flex" />
-                        <CarouselNext className="hidden sm:flex" />
-                      </Carousel>
-                    </CardContent>
-                </Card>
-            )}
-
-          </div>
-        )}
+      <main className="flex-1 overflow-y-auto p-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+          {cards.map((card) => (
+            <DashboardCard key={card.title} {...card} />
+          ))}
+        </div>
       </main>
     </div>
   );
@@ -324,25 +102,6 @@ function AppContent({
 
 export default function StudyWisePage() {
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
-
-  const [document, setDocument] = React.useState<{ name: string; } | null>(null);
-  const [summaryState, formAction, isSummaryPending] = React.useActionState(getSummaryAction, initialSummaryState);
-  const [isGeneratingFlashcards, setIsGeneratingFlashcards] = React.useState(false);
-  const [flashcards, setFlashcards] = React.useState<FlashcardType[]>([]);
-  const [isEditingSummary, setIsEditingSummary] = React.useState(false);
-  const [editableSummary, setEditableSummary] = React.useState("");
-  const [textContent, setTextContent] = React.useState("");
-
-  const resetState = () => {
-    setDocument(null);
-    summaryState.summary = null;
-    summaryState.error = null;
-    summaryState.message = "";
-    setFlashcards([]);
-    setEditableSummary("");
-    setIsEditingSummary(false);
-    setTextContent("");
-  };
 
   return (
     <SidebarProvider>
@@ -353,9 +112,39 @@ export default function StudyWisePage() {
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton onClick={resetState}>
-                <Type className="h-4 w-4" />
-                Text Content
+              <SidebarMenuButton href="/" isActive>
+                <LayoutDashboard className="h-4 w-4" />
+                Dashboard
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="/summarizer">
+                <FileText className="h-4 w-4" />
+                Text Summarizer
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="/study-notes">
+                <GraduationCap className="h-4 w-4" />
+                Study Notes
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="/flashcards">
+                <BookCopy className="h-4 w-4" />
+                Flashcards
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton href="/quiz">
+                    <ClipboardList className="h-4 w-4" />
+                    Quiz Generator
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="/history">
+                <History className="h-4 w-4" />
+                History
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -363,14 +152,8 @@ export default function StudyWisePage() {
         <SidebarFooter>
           <Separator className="mb-2" />
           <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton>
-                <User />
-                Profile
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton>
+             <SidebarMenuItem>
+              <SidebarMenuButton href="/settings">
                 <Settings />
                 Settings
               </SidebarMenuButton>
@@ -393,24 +176,7 @@ export default function StudyWisePage() {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <AppContent
-            document={document}
-            summaryState={summaryState}
-            isSummaryPending={isSummaryPending}
-            flashcards={flashcards}
-            editableSummary={editableSummary}
-            textContent={textContent}
-            isEditingSummary={isEditingSummary}
-            isGeneratingFlashcards={isGeneratingFlashcards}
-            setDocument={setDocument}
-            formAction={formAction}
-            setFlashcards={setFlashcards}
-            setEditableSummary={setEditableSummary}
-            setIsEditingSummary={setIsEditingSummary}
-            setTextContent={setTextContent}
-            setIsGeneratingFlashcards={setIsGeneratingFlashcards}
-            resetState={resetState}
-        />
+        <AppContent />
       </SidebarInset>
     </SidebarProvider>
   );
