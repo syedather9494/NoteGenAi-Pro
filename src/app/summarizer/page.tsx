@@ -38,31 +38,24 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import AppLogo from "@/components/app-logo";
-import { getSummaryAction, getFlashcardsAction } from "@/app/actions";
+import { getStudyGuideAction, getFlashcardsAction } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import type { Flashcard as FlashcardType } from "@/lib/types";
 import { Flashcard } from "@/components/flashcard";
 import { SubmitButton } from "@/components/submit-button";
 
-const initialSummaryState = {
+const initialStudyGuideState = {
   message: "",
-  summary: null,
+  studyGuide: null,
   error: null,
 };
 
 function AppContent() {
-  const [summaryState, formAction] = useActionState(
-    getSummaryAction,
-    initialSummaryState
+  const [studyGuideState, formAction] = useActionState(
+    getStudyGuideAction,
+    initialStudyGuideState
   );
 
   const { toast } = useToast();
@@ -71,29 +64,29 @@ function AppContent() {
   const [isEditingSummary, setIsEditingSummary] = React.useState(false);
   const [editedSummary, setEditedSummary] = React.useState("");
 
-  const summary = summaryState.summary;
+  const studyGuide = studyGuideState.studyGuide;
 
   React.useEffect(() => {
-    if (summaryState.message === "error") {
+    if (studyGuideState.message === "error") {
       toast({
         variant: "destructive",
         title: "Uh oh! Something went wrong.",
-        description: summaryState.error,
+        description: studyGuideState.error,
       });
     }
-  }, [summaryState, toast]);
+  }, [studyGuideState, toast]);
   
   React.useEffect(() => {
-    if(summary) {
-        setEditedSummary(summary);
+    if(studyGuide) {
+        setEditedSummary(studyGuide);
     }
-  }, [summary]);
+  }, [studyGuide]);
 
   const handleGenerateFlashcards = async () => {
-    if (!summary) return;
+    if (!studyGuide) return;
     setIsGeneratingFlashcards(true);
     setFlashcards([]);
-    const result = await getFlashcardsAction(summary);
+    const result = await getFlashcardsAction(studyGuide);
     if (result.message === "success" && result.flashcards) {
       setFlashcards(result.flashcards.map(f => ({...f, id: crypto.randomUUID()})));
     } else {
@@ -117,7 +110,7 @@ function AppContent() {
   const handleSaveSummary = () => {
     // In a real app, you would likely update the state on the server.
     // For now, we just update the local state.
-    summaryState.summary = editedSummary;
+    studyGuideState.studyGuide = editedSummary;
     setIsEditingSummary(false);
   };
 
@@ -126,21 +119,21 @@ function AppContent() {
     window.location.reload();
   };
 
-  if (summary) {
+  if (studyGuide) {
     return (
       <div className="flex-1 overflow-y-auto p-6 space-y-6">
         <div className="flex justify-between items-center">
-          <h1 className="text-3xl font-bold">Your Summary</h1>
+          <h1 className="text-3xl font-bold">Your Study Guide</h1>
           <Button variant="outline" onClick={handleNewSummary}>
             <Plus className="mr-2 h-4 w-4" />
-            New Summary
+            New Study Guide
           </Button>
         </div>
         
         <Card>
           <CardHeader>
             <CardTitle className="flex justify-between items-center">
-              <span>Summary</span>
+              <span>Study Guide</span>
               <div className="flex items-center gap-2">
                 <Button variant="ghost" size="icon" onClick={() => setIsEditingSummary(!isEditingSummary)}>
                   <Pencil className="h-4 w-4" />
@@ -163,7 +156,7 @@ function AppContent() {
                 <Textarea 
                     value={editedSummary} 
                     onChange={(e) => setEditedSummary(e.target.value)}
-                    className="min-h-[200px] text-base"
+                    className="min-h-[300px] text-base"
                 />
                 <div className="flex justify-end gap-2">
                     <Button variant="outline" onClick={() => setIsEditingSummary(false)}>Cancel</Button>
@@ -171,7 +164,10 @@ function AppContent() {
                 </div>
               </div>
             ) : (
-                <p className="text-muted-foreground">{summary}</p>
+                <div 
+                    className="prose dark:prose-invert max-w-none text-muted-foreground" 
+                    dangerouslySetInnerHTML={{ __html: studyGuide.replace(/\n/g, '<br />') }} 
+                />
             )}
           </CardContent>
         </Card>
@@ -219,9 +215,9 @@ function AppContent() {
       <div className="w-full max-w-2xl p-6">
         <Card className="shadow-lg">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl">Get Started</CardTitle>
+            <CardTitle className="text-2xl">Study Guide Generator</CardTitle>
             <CardDescription>
-              Enter some text below to generate your study notes.
+              Paste your text below to generate a detailed study guide.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -232,20 +228,10 @@ function AppContent() {
                 className="min-h-[200px] text-base"
                 required
               />
-              <div className="flex flex-col sm:flex-row gap-4 justify-between">
-                <Select name="mood" defaultValue="Super Simple">
-                  <SelectTrigger className="w-full sm:w-[180px]">
-                    <SelectValue placeholder="Select mood" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Funny">Funny</SelectItem>
-                    <SelectItem value="Super Simple">Super Simple</SelectItem>
-                    <SelectItem value="Ultra Serious">Ultra Serious</SelectItem>
-                  </SelectContent>
-                </Select>
+              <div className="flex justify-end">
                 <SubmitButton>
                   <Sparkles className="mr-2 h-4 w-4" />
-                  Generate Notes
+                  Generate Study Guide
                 </SubmitButton>
               </div>
             </form>
