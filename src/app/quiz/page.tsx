@@ -294,6 +294,12 @@ export default function QuizPage() {
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
+              <SidebarMenuButton href="/pdf-summarizer">
+                <UploadCloud className="h-4 w-4" />
+                PDF Summarizer
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
               <SidebarMenuButton href="/flashcards">
                 <BookCopy className="h-4 w-4" />
                 Flashcards

@@ -46,9 +46,6 @@ import { useToast } from "@/hooks/use-toast";
 import type { Flashcard as FlashcardType } from "@/lib/types";
 import { Flashcard } from "@/components/flashcard";
 import { SubmitButton } from "@/components/submit-button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const initialStudyGuideState = {
   message: "",
@@ -67,24 +64,9 @@ function AppContent() {
   const [flashcards, setFlashcards] = React.useState<FlashcardType[]>([]);
   const [isEditingSummary, setIsEditingSummary] = React.useState(false);
   const [editedSummary, setEditedSummary] = React.useState("");
-  const [fileName, setFileName] = React.useState("");
-  const fileInputRef = React.useRef<HTMLInputElement>(null);
 
   const studyGuide = studyGuideState.studyGuide;
   
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      setFileName(file.name);
-    } else {
-      setFileName("");
-    }
-  };
-  
-  const handleUploadClick = () => {
-    fileInputRef.current?.click();
-  };
-
   React.useEffect(() => {
     if (studyGuideState.message === "error") {
       toast({
@@ -236,68 +218,23 @@ function AppContent() {
           <CardHeader className="text-center">
             <CardTitle className="text-2xl">Study Guide Generator</CardTitle>
             <CardDescription>
-              Generate a study guide from a PDF or pasted text.
+              Paste text to generate a study guide.
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Tabs defaultValue="text">
-              <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="text">Text Input</TabsTrigger>
-                <TabsTrigger value="pdf">PDF Upload</TabsTrigger>
-              </TabsList>
-              <TabsContent value="text">
-                <form action={formAction} className="space-y-4 pt-4">
-                  <Textarea
-                    name="textContent"
-                    placeholder="Paste your text here..."
-                    className="min-h-[200px] text-base"
-                  />
-                  <div className="flex justify-end">
-                    <SubmitButton>
-                      <Sparkles className="mr-2 h-4 w-4" />
-                      Generate Study Guide
-                    </SubmitButton>
-                  </div>
-                </form>
-              </TabsContent>
-              <TabsContent value="pdf">
-                <form action={formAction} className="space-y-4 pt-4">
-                    <div className="space-y-2">
-                        <Label>Upload PDF</Label>
-                        <div className="flex items-center gap-2">
-                            <Input
-                            id="pdfFile"
-                            name="pdfFile"
-                            type="file"
-                            accept=".pdf"
-                            ref={fileInputRef}
-                            onChange={handleFileChange}
-                            className="hidden"
-                            />
-                            <Button
-                            type="button"
-                            variant="outline"
-                            onClick={handleUploadClick}
-                            >
-                            <UploadCloud className="mr-2 h-4 w-4" />
-                            Upload
-                            </Button>
-                            {fileName ? (
-                                <p className="text-sm text-muted-foreground">{fileName}</p>
-                            ) : (
-                                <p className="text-sm text-muted-foreground">No file selected</p>
-                            )}
-                        </div>
-                    </div>
-                    <div className="flex justify-end">
-                        <SubmitButton>
-                        <Sparkles className="mr-2 h-4 w-4" />
-                        Generate Study Guide
-                        </SubmitButton>
-                    </div>
-                </form>
-              </TabsContent>
-            </Tabs>
+            <form action={formAction} className="space-y-4 pt-4">
+              <Textarea
+                name="textContent"
+                placeholder="Paste your text here..."
+                className="min-h-[200px] text-base"
+              />
+              <div className="flex justify-end">
+                <SubmitButton>
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  Generate Study Guide
+                </SubmitButton>
+              </div>
+            </form>
           </CardContent>
         </Card>
       </div>
@@ -325,6 +262,12 @@ export default function SummarizerPage() {
               <SidebarMenuButton href="/summarizer" isActive>
                 <FileText className="h-4 w-4" />
                 Text Summarizer
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="/pdf-summarizer">
+                <UploadCloud className="h-4 w-4" />
+                PDF Summarizer
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>

@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   History,
   ClipboardList,
+  UploadCloud,
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import {
@@ -98,6 +99,12 @@ export default function SettingsPage() {
               <SidebarMenuButton href="/summarizer">
                 <FileText className="h-4 w-4" />
                 Text Summarizer
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="/pdf-summarizer">
+                <UploadCloud className="h-4 w-4" />
+                PDF Summarizer
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>

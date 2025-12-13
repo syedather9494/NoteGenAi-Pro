@@ -5,11 +5,11 @@ import * as React from "react";
 import {
   BookCopy,
   FileText,
-  Lightbulb,
   Settings,
   LayoutDashboard,
   History,
   ClipboardList,
+  UploadCloud,
 } from "lucide-react";
 import {
   Sidebar,
@@ -58,13 +58,19 @@ function AppContent() {
       href: "/summarizer"
     },
     {
+      icon: <UploadCloud className="w-8 h-8 text-primary" />,
+      title: "PDF Summarizer",
+      description: "Generate a study guide by uploading a PDF.",
+      href: "/pdf-summarizer"
+    },
+    {
       icon: <BookCopy className="w-8 h-8 text-primary" />,
       title: "Flashcard Generator",
       description: "Create study flashcards from your notes.",
       href: "/flashcards"
     },
     {
-      icon: <Lightbulb className="w-8 h-8 text-primary" />,
+      icon: <ClipboardList className="w-8 h-8 text-primary" />,
       title: "Quiz Generator",
       description: "Test your knowledge with AI-generated quizzes.",
       href: "/quiz"
@@ -107,6 +113,12 @@ export default function NoteGenAiPage() {
               <SidebarMenuButton href="/summarizer">
                 <FileText className="h-4 w-4" />
                 Text Summarizer
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton href="/pdf-summarizer">
+                <UploadCloud className="h-4 w-4" />
+                PDF Summarizer
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
