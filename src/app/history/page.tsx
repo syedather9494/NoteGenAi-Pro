@@ -105,32 +105,6 @@ export default function HistoryPage() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
-          <Separator className="my-2" />
-          <div className="flex items-center gap-3 px-2 py-1">
-            <Avatar className="h-9 w-9">
-              {userAvatar && (
-                <AvatarImage
-                  src={userAvatar.imageUrl}
-                  alt="User Avatar"
-                  data-ai-hint={userAvatar.imageHint}
-                />
-              )}
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
-            <div className="flex-1 overflow-hidden group-data-[collapsible=icon]:hidden">
-              <p className="font-medium text-sm truncate">Alex Doe</p>
-              <p className="text-xs text-muted-foreground truncate">
-                alex@school.edu
-              </p>
-            </div>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 group-data-[collapsible=icon]:hidden"
-            >
-              <LogOut className="h-4 w-4" />
-            </Button>
-          </div>
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
