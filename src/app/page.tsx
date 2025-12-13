@@ -6,7 +6,6 @@ import {
   BookCopy,
   FileText,
   Lightbulb,
-  LogOut,
   Settings,
   LayoutDashboard,
   History,
@@ -24,8 +23,6 @@ import {
   SidebarMenuButton,
   SidebarProvider,
 } from "@/components/ui/sidebar";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardDescription,
@@ -34,7 +31,6 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import AppLogo from "@/components/app-logo";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Link from "next/link";
 
 
@@ -100,8 +96,6 @@ function AppContent() {
 }
 
 export default function NoteGenAiPage() {
-  const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
-
   return (
     <SidebarProvider>
       <Sidebar side="left" variant="sidebar" collapsible="icon">
@@ -123,7 +117,10 @@ export default function NoteGenAiPage() {
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/study-notes">
+              <SidebarMenuButton 
+                href="/study-notes"
+                tooltip="Read the uploaded PDF, convert its content into organized text, and create concise study notes highlighting main concepts, definitions, and conclusions."
+              >
                 <GraduationCap className="h-4 w-4" />
                 Study Notes
               </SidebarMenuButton>

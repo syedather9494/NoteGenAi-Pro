@@ -5,7 +5,6 @@ import * as React from "react";
 import {
   BookCopy,
   FileText,
-  LogOut,
   Settings,
   LayoutDashboard,
   History,
@@ -25,7 +24,6 @@ import {
   SidebarMenuButton,
   SidebarProvider,
 } from "@/components/ui/sidebar";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -37,7 +35,6 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import AppLogo from "@/components/app-logo";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { getFlashcardsAction } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import type { Flashcard as FlashcardType } from "@/lib/types";
@@ -147,8 +144,6 @@ function AppContent() {
 
 
 export default function FlashcardsPage() {
-  const userAvatar = PlaceHolderImages.find((img) => img.id === "user-avatar");
-
   return (
     <SidebarProvider>
       <Sidebar side="left" variant="sidebar" collapsible="icon">
@@ -170,7 +165,10 @@ export default function FlashcardsPage() {
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/study-notes">
+              <SidebarMenuButton 
+                href="/study-notes"
+                tooltip="Read the uploaded PDF, convert its content into organized text, and create concise study notes highlighting main concepts, definitions, and conclusions."
+              >
                 <GraduationCap className="h-4 w-4" />
                 Study Notes
               </SidebarMenuButton>
