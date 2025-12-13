@@ -560,25 +560,42 @@ const SidebarMenuButton = React.forwardRef<
   ) => {
     const { isMobile, state } = useSidebar()
     
-    const Comp = asChild ? Slot : "button";
+    // The base component can be a button or a Slot
+    const Comp = asChild ? Slot : "button"
 
+    // If an href is provided, we wrap the component in a Next.js Link.
+    // The `asChild` prop on the Link component is crucial here. It tells the Link
+    // to pass its properties to its child and not render its own `<a>` tag.
+    if (href) {
+      return (
+        <Link href={href} asChild>
+          <Comp
+            ref={ref as React.Ref<any>}
+            data-sidebar="menu-button"
+            data-size={size}
+            data-active={isActive}
+            className={cn(sidebarMenuButtonVariants({ variant, size, className }))}
+            {...props}
+          />
+        </Link>
+      );
+    }
+
+    // If there is no href, we render the button directly.
     const button = (
-      <Comp
+       <Comp
         ref={ref}
         data-sidebar="menu-button"
         data-size={size}
         data-active={isActive}
         className={cn(sidebarMenuButtonVariants({ variant, size, className }))}
         {...props}
-      >
-        {props.children}
-      </Comp>
+      />
     );
     
-    const linkButton = href ? <Link href={href} asChild>{button}</Link> : button;
-
+    // Handle the tooltip if it's provided.
     if (!tooltip) {
-      return linkButton;
+      return button;
     }
 
     if (typeof tooltip === "string") {
@@ -589,7 +606,7 @@ const SidebarMenuButton = React.forwardRef<
 
     return (
       <Tooltip>
-        <TooltipTrigger asChild>{linkButton}</TooltipTrigger>
+        <TooltipTrigger asChild>{button}</TooltipTrigger>
         <TooltipContent
           side="right"
           align="center"
@@ -771,3 +788,5 @@ export {
   SidebarTrigger,
   useSidebar,
 }
+
+    
