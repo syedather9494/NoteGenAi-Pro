@@ -77,6 +77,13 @@ function AppContent() {
                                 <SelectItem value="en">English</SelectItem>
                                 <SelectItem value="es">Español</SelectItem>
                                 <SelectItem value="fr">Français</SelectItem>
+                                <SelectItem value="de">Deutsch</SelectItem>
+                                <SelectItem value="it">Italiano</SelectItem>
+                                <SelectItem value="pt">Português</SelectItem>
+                                <SelectItem value="zh">中文 (Chinese)</SelectItem>
+                                <SelectItem value="ja">日本語 (Japanese)</SelectItem>
+                                <SelectItem value="hi">हिन्दी (Hindi)</SelectItem>
+                                <SelectItem value="ar">العربية (Arabic)</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
