@@ -560,23 +560,22 @@ const SidebarMenuButton = React.forwardRef<
   ) => {
     const { isMobile, state } = useSidebar()
     
-    const Comp = asChild ? Slot : (href ? 'a' : 'button');
-    const finalProps = href ? { ...props, href } : props;
+    const Comp = asChild ? Slot : 'button';
 
-    const button = React.createElement(
-      Comp,
-      {
-        ref: ref,
-        "data-sidebar": "menu-button",
-        "data-size": size,
-        "data-active": isActive,
-        className: cn(sidebarMenuButtonVariants({ variant, size, className })),
-        ...finalProps,
-      },
-      props.children
+    const button = (
+      <Comp
+        ref={ref}
+        data-sidebar="menu-button"
+        data-size={size}
+        data-active={isActive}
+        className={cn(sidebarMenuButtonVariants({ variant, size, className }))}
+        {...props}
+      >
+        {props.children}
+      </Comp>
     );
-
-    const linkButton = href ? <Link href={href} passHref legacyBehavior>{button}</Link> : button;
+    
+    const linkButton = href ? <Link href={href} passHref asChild>{button}</Link> : button;
 
     if (!tooltip) {
       return linkButton;
