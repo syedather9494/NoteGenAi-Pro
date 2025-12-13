@@ -1,7 +1,10 @@
+
 "use server";
 
 import { summarizePdfContent } from "@/ai/flows/summarize-pdf-content";
 import { generateFlashcards } from "@/ai/flows/generate-flashcards-from-summary";
+import { generateStudyNotes } from "@/ai/flows/generate-study-notes";
+import { generateQuiz } from "@/ai/flows/generate-quiz";
 
 // Mock content since client-side PDF parsing is not implemented
 const MOCK_PDF_CONTENT = `
@@ -58,20 +61,20 @@ export async function getSummaryAction(
 }
 
 export async function getFlashcardsAction(
-  summary: string
+  text: string
 ): Promise<{
   message: string;
   flashcards?: { question: string; answer: string }[];
   error?: string;
 }> {
-  if (!summary) {
+  if (!text) {
     return {
       message: "error",
-      error: "Summary is required to generate flashcards.",
+      error: "Text is required to generate flashcards.",
     };
   }
   try {
-    const result = await generateFlashcards({ summary });
+    const result = await generateFlashcards({ summary: text });
     if (!result || !result.flashcards || result.flashcards.length === 0) {
         throw new Error("The AI failed to generate any flashcards.");
     }
@@ -79,5 +82,60 @@ export async function getFlashcardsAction(
   } catch (e: any) {
     console.error(e);
     return { message: "error", error: e.message || "Failed to generate flashcards." };
+  }
+}
+
+export async function getStudyNotesAction(
+  prevState: any,
+  formData: FormData
+): Promise<{ message: string; notes?: string | null; error?: string }> {
+  const textContent = formData.get("textContent") as string;
+  const contentToSummarize = textContent || MOCK_PDF_CONTENT;
+
+  if (!contentToSummarize) {
+    return { message: "error", error: "No content to generate notes from." };
+  }
+
+  try {
+    const result = await generateStudyNotes({
+      textContent: contentToSummarize,
+    });
+    if (!result || !result.notes) {
+        throw new Error("The AI returned empty notes.");
+    }
+    return { message: "success", notes: result.notes };
+  } catch (e: any) {
+    console.error(e);
+    return { message: "error", error: e.message || "Failed to generate study notes." };
+  }
+}
+
+export async function getQuizAction(
+  prevState: any,
+  formData: FormData
+): Promise<{
+  message: string;
+  quiz?: { question: string; options: string[]; answer: string }[];
+  error?: string;
+}> {
+  const textContent = (formData.get("textContent") as string) || MOCK_PDF_CONTENT;
+  const numQuestions = parseInt(formData.get("numQuestions") as string, 10);
+
+  if (!textContent) {
+    return { message: "error", error: "No content to generate quiz from." };
+  }
+  if (isNaN(numQuestions)) {
+    return { message: "error", error: "Number of questions is invalid." };
+  }
+
+  try {
+    const result = await generateQuiz({ textContent, numQuestions });
+    if (!result || !result.quiz) {
+      throw new Error("The AI returned an empty quiz.");
+    }
+    return { message: "success", quiz: result.quiz };
+  } catch (e: any) {
+    console.error(e);
+    return { message: "error", error: e.message || "Failed to generate quiz." };
   }
 }

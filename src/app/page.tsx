@@ -8,7 +8,6 @@ import {
   Lightbulb,
   LogOut,
   Settings,
-  User,
   LayoutDashboard,
   History,
   ClipboardList,
@@ -39,7 +38,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Link from "next/link";
 
 
-function DashboardCard({ icon, title, description, href }) {
+function DashboardCard({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href: string }) {
   return (
     <Link href={href} className="block hover:bg-card/95 rounded-lg">
       <Card className="h-full shadow-lg transition-shadow hover:shadow-xl">
