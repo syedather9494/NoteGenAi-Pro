@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'StudyWise',
+  title: 'NoteGenAi 2.0',
   description: 'Instantly turn long student PDFs into clean notes and flashcards.',
 };
 

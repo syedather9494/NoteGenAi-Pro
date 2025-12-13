@@ -7,7 +7,7 @@ export default function AppLogo() {
         <Bot className="w-6 h-6" />
       </div>
       <h2 className="font-semibold text-lg text-foreground group-data-[collapsible=icon]:hidden">
-        StudyWise
+        NoteGenAi 2.0
       </h2>
     </div>
   );

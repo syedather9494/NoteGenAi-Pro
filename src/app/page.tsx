@@ -99,7 +99,7 @@ function AppContent() {
   );
 }
 
-export default function StudyWisePage() {
+export default function NoteGenAiPage() {
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
   return (
