@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { useActionState } from "react";
 import {
   BookCopy,
   FileText,
@@ -27,11 +26,6 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarProvider,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarGroup,
-  SidebarGroupLabel
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -75,7 +69,7 @@ const initialSummaryState = {
 
 function AppContent() {
   const [document, setDocument] = React.useState<{ name: string; } | null>(null);
-  const [summaryState, formAction] = useActionState(getSummaryAction, initialSummaryState);
+  const [summaryState, formAction, isSummaryPending] = React.useActionState(getSummaryAction, initialSummaryState);
   const [isGeneratingFlashcards, setIsGeneratingFlashcards] = React.useState(false);
   const [flashcards, setFlashcards] = React.useState<FlashcardType[]>([]);
   const [isEditingSummary, setIsEditingSummary] = React.useState(false);
@@ -332,6 +326,25 @@ function AppContent() {
 export default function StudyWisePage() {
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
+  const [document, setDocument] = React.useState<{ name: string; } | null>(null);
+  const [summaryState, formAction, isSummaryPending] = React.useActionState(getSummaryAction, initialSummaryState);
+  const [isGeneratingFlashcards, setIsGeneratingFlashcards] = React.useState(false);
+  const [flashcards, setFlashcards] = React.useState<FlashcardType[]>([]);
+  const [isEditingSummary, setIsEditingSummary] = React.useState(false);
+  const [editableSummary, setEditableSummary] = React.useState("");
+  const [textContent, setTextContent] = React.useState("");
+
+  const resetState = () => {
+    setDocument(null);
+    summaryState.summary = null;
+    summaryState.error = null;
+    summaryState.message = "";
+    setFlashcards([]);
+    setEditableSummary("");
+    setIsEditingSummary(false);
+    setTextContent("");
+  };
+
   return (
     <SidebarProvider>
       <Sidebar side="left" variant="sidebar" collapsible="icon">
@@ -339,6 +352,14 @@ export default function StudyWisePage() {
           <AppLogo />
         </SidebarHeader>
         <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton onClick={resetState}>
+                <Type className="h-4 w-4" />
+                Text Content
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
         </SidebarContent>
         <SidebarFooter>
           <Separator className="mb-2" />
