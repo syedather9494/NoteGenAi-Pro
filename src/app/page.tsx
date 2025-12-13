@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useFormStatus } from "react-dom";
+import { useActionState } from "react";
 import {
   BookCopy,
   FileText,
@@ -80,7 +81,7 @@ function AppContent() {
   const [document, setDocument] = React.useState<{ name: string; } | null>(null);
   const [uploadProgress, setUploadProgress] = React.useState(0);
   const [isUploading, setIsUploading] = React.useState(false);
-  const [summaryState, formAction] = useFormState(getSummaryAction, initialSummaryState);
+  const [summaryState, formAction] = useActionState(getSummaryAction, initialSummaryState);
   const [isGeneratingFlashcards, setIsGeneratingFlashcards] = React.useState(false);
   const [flashcards, setFlashcards] = React.useState<FlashcardType[]>([]);
   const [isEditingSummary, setIsEditingSummary] = React.useState(false);
