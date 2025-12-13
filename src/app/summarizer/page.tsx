@@ -6,10 +6,8 @@ import { useActionState } from "react";
 import {
   BookCopy,
   FileText,
-  Lightbulb,
   LogOut,
   Settings,
-  User,
   LayoutDashboard,
   History,
   ClipboardList,
@@ -58,7 +56,6 @@ import { useToast } from "@/hooks/use-toast";
 import type { Flashcard as FlashcardType } from "@/lib/types";
 import { Flashcard } from "@/components/flashcard";
 import { SubmitButton } from "@/components/submit-button";
-import Link from "next/link";
 
 const initialSummaryState = {
   message: "",
@@ -250,7 +247,10 @@ function AppContent() {
                     <SelectItem value="Ultra Serious">Ultra Serious</SelectItem>
                   </SelectContent>
                 </Select>
-                <SubmitButton />
+                <SubmitButton>
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  Generate Notes
+                </SubmitButton>
               </div>
             </form>
           </CardContent>
@@ -354,4 +354,3 @@ export default function SummarizerPage() {
     </SidebarProvider>
   );
 }
-

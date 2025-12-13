@@ -6,7 +6,6 @@ import { useActionState } from "react";
 import {
   BookCopy,
   FileText,
-  Lightbulb,
   LogOut,
   Settings,
   LayoutDashboard,
