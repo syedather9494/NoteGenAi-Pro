@@ -1,8 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useFormStatus } from "react-dom";
-import { useActionState } from "react";
+import { useFormStatus, useActionState } from "react";
 import {
   BookCopy,
   FileText,
@@ -404,29 +403,6 @@ export default function StudyWisePage() {
           <AppLogo />
         </SidebarHeader>
         <SidebarContent>
-           <SidebarGroup>
-                <SidebarGroupLabel>Subjects</SidebarGroupLabel>
-                <SidebarMenu>
-                    <SidebarMenuItem>
-                        <SidebarMenuButton isActive>
-                            <FileText />
-                            Biology 101
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                    <SidebarMenuItem>
-                        <SidebarMenuButton>
-                            <FileText />
-                            History of Art
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                    <SidebarMenuItem>
-                        <SidebarMenuButton>
-                            <FileText />
-                            Calculus II
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                </SidebarMenu>
-           </SidebarGroup>
         </SidebarContent>
         <SidebarFooter>
           <Separator className="mb-2" />
