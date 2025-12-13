@@ -7,7 +7,7 @@ export default function AppLogo() {
         <GraduationCap className="w-6 h-6" />
       </div>
       <h2 className="font-semibold text-lg text-foreground group-data-[collapsible=icon]:hidden">
-        NoteGenAi 2.0
+        NoteGenAi PRO
       </h2>
     </div>
   );
