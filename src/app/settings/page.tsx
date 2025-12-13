@@ -31,6 +31,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 function AppContent() {
   const { setTheme, theme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
 
   return (
     <div className="flex flex-col h-full">
@@ -48,16 +54,18 @@ function AppContent() {
                 <CardContent className="space-y-4">
                     <div className="space-y-2">
                         <Label htmlFor="theme">Theme</Label>
-                        <Select value={theme} onValueChange={setTheme}>
-                            <SelectTrigger id="theme" className="w-[180px]">
-                                <SelectValue placeholder="Select theme" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="light">Light</SelectItem>
-                                <SelectItem value="dark">Dark</SelectItem>
-                                <SelectItem value="system">System</SelectItem>
-                            </SelectContent>
-                        </Select>
+                        {mounted && (
+                          <Select value={theme} onValueChange={setTheme}>
+                              <SelectTrigger id="theme" className="w-[180px]">
+                                  <SelectValue placeholder="Select theme" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                  <SelectItem value="light">Light</SelectItem>
+                                  <SelectItem value="dark">Dark</SelectItem>
+                                  <SelectItem value="system">System</SelectItem>
+                              </SelectContent>
+                          </Select>
+                        )}
                     </div>
                      <div className="space-y-2">
                         <Label htmlFor="language">Language</Label>
