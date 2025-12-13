@@ -3,7 +3,6 @@
 
 import { summarizePdfContent } from "@/ai/flows/summarize-pdf-content";
 import { generateFlashcards } from "@/ai/flows/generate-flashcards-from-summary";
-import { generateStudyNotes } from "@/ai/flows/generate-study-notes";
 import { generateQuiz } from "@/ai/flows/generate-quiz";
 
 // Mock content since client-side PDF parsing is not implemented
@@ -82,31 +81,6 @@ export async function getFlashcardsAction(
   } catch (e: any) {
     console.error(e);
     return { message: "error", error: e.message || "Failed to generate flashcards." };
-  }
-}
-
-export async function getStudyNotesAction(
-  prevState: any,
-  formData: FormData
-): Promise<{ message: string; notes?: string | null; error?: string }> {
-  const textContent = formData.get("textContent") as string;
-  const contentToSummarize = textContent || MOCK_PDF_CONTENT;
-
-  if (!contentToSummarize) {
-    return { message: "error", error: "No content to generate notes from." };
-  }
-
-  try {
-    const result = await generateStudyNotes({
-      textContent: contentToSummarize,
-    });
-    if (!result || !result.notes) {
-        throw new Error("The AI returned empty notes.");
-    }
-    return { message: "success", notes: result.notes };
-  } catch (e: any) {
-    console.error(e);
-    return { message: "error", error: e.message || "Failed to generate study notes." };
   }
 }
 

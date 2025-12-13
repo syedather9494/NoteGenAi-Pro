@@ -10,7 +10,6 @@ import {
   LayoutDashboard,
   History,
   ClipboardList,
-  GraduationCap,
   Sparkles,
   ChevronRight,
   Plus
@@ -239,15 +238,6 @@ export default function QuizPage() {
               <SidebarMenuButton href="/summarizer">
                 <FileText className="h-4 w-4" />
                 Text Summarizer
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton 
-                href="/study-notes"
-                tooltip="Read the uploaded PDF, convert its content into organized text, and create concise study notes highlighting main concepts, definitions, and conclusions."
-              >
-                <GraduationCap className="h-4 w-4" />
-                Study Notes
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>

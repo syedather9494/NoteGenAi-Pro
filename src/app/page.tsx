@@ -10,7 +10,6 @@ import {
   LayoutDashboard,
   History,
   ClipboardList,
-  GraduationCap
 } from "lucide-react";
 import {
   Sidebar,
@@ -57,12 +56,6 @@ function AppContent() {
       title: "Text Summarizer",
       description: "Condense any text into a concise summary.",
       href: "/summarizer"
-    },
-    {
-      icon: <GraduationCap className="w-8 h-8 text-primary" />,
-      title: "Study Notes Generator",
-      description: "Create study notes from a PDF.",
-      href: "/study-notes"
     },
     {
       icon: <BookCopy className="w-8 h-8 text-primary" />,
@@ -114,15 +107,6 @@ export default function NoteGenAiPage() {
               <SidebarMenuButton href="/summarizer">
                 <FileText className="h-4 w-4" />
                 Text Summarizer
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton 
-                href="/study-notes"
-                tooltip="Read the uploaded PDF, convert its content into organized text, and create concise study notes highlighting main concepts, definitions, and conclusions."
-              >
-                <GraduationCap className="h-4 w-4" />
-                Study Notes
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
