@@ -12,7 +12,8 @@ import {
   ClipboardList,
   Sparkles,
   ChevronRight,
-  Plus
+  Plus,
+  UploadCloud,
 } from "lucide-react";
 import {
   Sidebar,
@@ -49,6 +50,7 @@ import { SubmitButton } from "@/components/submit-button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
 
 type QuizQuestion = {
   question: string;
@@ -69,8 +71,23 @@ function AppContent() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = React.useState(0);
   const [userAnswers, setUserAnswers] = React.useState<string[]>([]);
   const [isSubmitted, setIsSubmitted] = React.useState(false);
+  const [fileName, setFileName] = React.useState("");
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
 
   const quiz: QuizQuestion[] | undefined = quizState.quiz;
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      setFileName(file.name);
+    } else {
+      setFileName("");
+    }
+  };
+
+  const handleUploadClick = () => {
+    fileInputRef.current?.click();
+  };
 
   React.useEffect(() => {
     if (quizState.message === "error") {
@@ -183,11 +200,47 @@ function AppContent() {
           <CardHeader className="text-center">
             <CardTitle className="text-2xl">Generate a Quiz</CardTitle>
             <CardDescription>
-              Test your knowledge by generating a quiz from any text.
+              Upload a PDF or paste text to generate a quiz.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form action={formAction} className="space-y-4">
+                <div className="space-y-2">
+                    <Label>Upload PDF</Label>
+                    <div className="flex items-center gap-2">
+                        <Input
+                        id="pdfFile"
+                        name="pdfFile"
+                        type="file"
+                        accept=".pdf"
+                        ref={fileInputRef}
+                        onChange={handleFileChange}
+                        className="hidden"
+                        />
+                        <Button
+                        type="button"
+                        variant="outline"
+                        onClick={handleUploadClick}
+                        >
+                        <UploadCloud className="mr-2 h-4 w-4" />
+                        Upload
+                        </Button>
+                        {fileName && (
+                        <p className="text-sm text-muted-foreground">{fileName}</p>
+                        )}
+                    </div>
+                </div>
+                
+                 <div className="relative">
+                    <div className="absolute inset-0 flex items-center">
+                        <span className="w-full border-t" />
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                        <span className="bg-background px-2 text-muted-foreground">
+                        Or
+                        </span>
+                    </div>
+                </div>
               <Textarea
                 name="textContent"
                 placeholder="Paste your text here to generate a quiz..."

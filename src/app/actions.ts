@@ -4,6 +4,7 @@
 import { generateStudyGuide } from "@/ai/flows/generate-study-guide";
 import { generateFlashcards } from "@/ai/flows/generate-flashcards-from-summary";
 import { generateQuiz } from "@/ai/flows/generate-quiz";
+import pdf from "pdf-parse";
 
 // Mock content since client-side PDF parsing is not implemented
 const MOCK_PDF_CONTENT = `
@@ -28,17 +29,32 @@ Cell Organelles (Eukaryotic):
 - Lysosomes: Contain digestive enzymes to break down waste materials and cellular debris.
 `;
 
+async function getTextFromPdf(file: File): Promise<string> {
+    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    const data = await pdf(buffer);
+    return data.text;
+}
+
+
 export async function getStudyGuideAction(
   prevState: any,
   formData: FormData
 ): Promise<{ message: string; studyGuide?: string | null; error?: string }> {
-  const textContent = (formData.get("textContent") as string) || MOCK_PDF_CONTENT;
-
-  if (!textContent) {
-    return { message: "error", error: "No content to generate a study guide from." };
-  }
+  let textContent = formData.get("textContent") as string;
+  const pdfFile = formData.get("pdfFile") as File;
 
   try {
+    if (pdfFile && pdfFile.size > 0) {
+        textContent = await getTextFromPdf(pdfFile);
+    } else if (!textContent) {
+        textContent = MOCK_PDF_CONTENT;
+    }
+
+    if (!textContent) {
+        return { message: "error", error: "No content to generate a study guide from." };
+    }
+
     const result = await generateStudyGuide({
       textContent: textContent,
     });
@@ -81,21 +97,28 @@ export async function getQuizAction(
   prevState: any,
   formData: FormData
 ): Promise<{
-  message: string;
+  message:string;
   quiz?: { question: string; options: string[]; answer: string }[];
   error?: string;
 }> {
-  const textContent = (formData.get("textContent") as string) || MOCK_PDF_CONTENT;
+  let textContent = formData.get("textContent") as string;
   const numQuestions = parseInt(formData.get("numQuestions") as string, 10);
-
-  if (!textContent) {
-    return { message: "error", error: "No content to generate quiz from." };
-  }
-  if (isNaN(numQuestions)) {
-    return { message: "error", error: "Number of questions is invalid." };
-  }
+  const pdfFile = formData.get("pdfFile") as File;
 
   try {
+    if (pdfFile && pdfFile.size > 0) {
+        textContent = await getTextFromPdf(pdfFile);
+    } else if (!textContent) {
+        textContent = MOCK_PDF_CONTENT;
+    }
+    
+    if (!textContent) {
+      return { message: "error", error: "No content to generate quiz from." };
+    }
+    if (isNaN(numQuestions)) {
+      return { message: "error", error: "Number of questions is invalid." };
+    }
+
     const result = await generateQuiz({ textContent, numQuestions });
     if (!result || !result.quiz) {
       throw new Error("The AI returned an empty quiz.");
