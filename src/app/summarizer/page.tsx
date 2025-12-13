@@ -48,6 +48,7 @@ import { Flashcard } from "@/components/flashcard";
 import { SubmitButton } from "@/components/submit-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const initialStudyGuideState = {
   message: "",
@@ -235,60 +236,68 @@ function AppContent() {
           <CardHeader className="text-center">
             <CardTitle className="text-2xl">Study Guide Generator</CardTitle>
             <CardDescription>
-              Upload a PDF or paste text to generate a study guide.
+              Generate a study guide from a PDF or pasted text.
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form action={formAction} className="space-y-4">
-                <div className="space-y-2">
-                    <Label>Upload PDF</Label>
-                    <div className="flex items-center gap-2">
-                        <Input
-                        id="pdfFile"
-                        name="pdfFile"
-                        type="file"
-                        accept=".pdf"
-                        ref={fileInputRef}
-                        onChange={handleFileChange}
-                        className="hidden"
-                        />
-                        <Button
-                        type="button"
-                        variant="outline"
-                        onClick={handleUploadClick}
-                        >
-                        <UploadCloud className="mr-2 h-4 w-4" />
-                        Upload
-                        </Button>
-                        {fileName && (
-                        <p className="text-sm text-muted-foreground">{fileName}</p>
-                        )}
+            <Tabs defaultValue="text">
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="text">Text Input</TabsTrigger>
+                <TabsTrigger value="pdf">PDF Upload</TabsTrigger>
+              </TabsList>
+              <TabsContent value="text">
+                <form action={formAction} className="space-y-4 pt-4">
+                  <Textarea
+                    name="textContent"
+                    placeholder="Paste your text here..."
+                    className="min-h-[200px] text-base"
+                  />
+                  <div className="flex justify-end">
+                    <SubmitButton>
+                      <Sparkles className="mr-2 h-4 w-4" />
+                      Generate Study Guide
+                    </SubmitButton>
+                  </div>
+                </form>
+              </TabsContent>
+              <TabsContent value="pdf">
+                <form action={formAction} className="space-y-4 pt-4">
+                    <div className="space-y-2">
+                        <Label>Upload PDF</Label>
+                        <div className="flex items-center gap-2">
+                            <Input
+                            id="pdfFile"
+                            name="pdfFile"
+                            type="file"
+                            accept=".pdf"
+                            ref={fileInputRef}
+                            onChange={handleFileChange}
+                            className="hidden"
+                            />
+                            <Button
+                            type="button"
+                            variant="outline"
+                            onClick={handleUploadClick}
+                            >
+                            <UploadCloud className="mr-2 h-4 w-4" />
+                            Upload
+                            </Button>
+                            {fileName ? (
+                                <p className="text-sm text-muted-foreground">{fileName}</p>
+                            ) : (
+                                <p className="text-sm text-muted-foreground">No file selected</p>
+                            )}
+                        </div>
                     </div>
-                </div>
-                
-                 <div className="relative">
-                    <div className="absolute inset-0 flex items-center">
-                        <span className="w-full border-t" />
+                    <div className="flex justify-end">
+                        <SubmitButton>
+                        <Sparkles className="mr-2 h-4 w-4" />
+                        Generate Study Guide
+                        </SubmitButton>
                     </div>
-                    <div className="relative flex justify-center text-xs uppercase">
-                        <span className="bg-background px-2 text-muted-foreground">
-                        Or
-                        </span>
-                    </div>
-                </div>
-
-              <Textarea
-                name="textContent"
-                placeholder="Paste your text here..."
-                className="min-h-[200px] text-base"
-              />
-              <div className="flex justify-end">
-                <SubmitButton>
-                  <Sparkles className="mr-2 h-4 w-4" />
-                  Generate Study Guide
-                </SubmitButton>
-              </div>
-            </form>
+                </form>
+              </TabsContent>
+            </Tabs>
           </CardContent>
         </Card>
       </div>
