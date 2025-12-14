@@ -34,7 +34,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
+import { Textarea } from "@/components'ui/textarea";
 import {
   Select,
   SelectContent,
@@ -129,7 +129,7 @@ function AppContent() {
         return (
             <div className="flex-1 overflow-y-auto p-6 space-y-6">
                 <div className="flex justify-between items-center">
-                    <h1 className="text-3xl font-bold">Quiz Results</h1>
+                    <h1 className="text-3xl font-headline">Quiz Results</h1>
                      <Button variant="outline" onClick={handleNewQuiz}>
                         <Plus className="mr-2 h-4 w-4" />
                         Create New Quiz
@@ -137,7 +137,7 @@ function AppContent() {
                 </div>
                 <Card>
                     <CardHeader>
-                        <CardTitle>You scored {score} out of {quiz.length}!</CardTitle>
+                        <CardTitle className="font-headline">You scored {score} out of {quiz.length}!</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         {quiz.map((q, index) => (
@@ -160,7 +160,7 @@ function AppContent() {
       <div className="flex-1 overflow-y-auto p-6 flex items-center justify-center">
         <Card className="w-full max-w-2xl">
             <CardHeader>
-                <CardTitle>Question {currentQuestionIndex + 1} of {quiz.length}</CardTitle>
+                <CardTitle className="font-headline">Question {currentQuestionIndex + 1} of {quiz.length}</CardTitle>
                 <CardDescription>{currentQuestion.question}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -198,7 +198,7 @@ function AppContent() {
       <div className="w-full max-w-2xl p-6">
         <Card className="shadow-lg">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl">Generate a Quiz</CardTitle>
+            <CardTitle className="text-2xl font-headline">Generate a Quiz</CardTitle>
             <CardDescription>
               Upload a PDF or paste text to generate a quiz.
             </CardDescription>

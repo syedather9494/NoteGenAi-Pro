@@ -29,7 +29,7 @@ function AppContent() {
   return (
     <div className="flex flex-col h-full">
       <header className="p-6 border-b">
-        <h1 className="text-3xl font-bold">History</h1>
+        <h1 className="text-3xl font-headline">History</h1>
         <p className="text-muted-foreground mt-1">Review your past generations.</p>
       </header>
       <main className="flex-1 overflow-y-auto p-6">

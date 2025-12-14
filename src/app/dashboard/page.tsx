@@ -41,7 +41,7 @@ function DashboardCard({ icon, title, description, href }: { icon: React.ReactNo
           <div className="mb-4 bg-secondary p-4 rounded-full">
             {icon}
           </div>
-          <CardTitle>{title}</CardTitle>
+          <CardTitle className="font-headline">{title}</CardTitle>
           <CardDescription>{description}</CardDescription>
         </CardHeader>
       </Card>
@@ -80,7 +80,7 @@ function AppContent() {
   return (
     <div className="flex flex-col h-full">
       <header className="p-6 border-b">
-        <h1 className="text-3xl font-bold">Dashboard</h1>
+        <h1 className="text-3xl font-headline">Dashboard</h1>
         <p className="text-muted-foreground mt-1">Welcome back! Here are your AI-powered study tools.</p>
       </header>
       <main className="flex-1 overflow-y-auto p-6">

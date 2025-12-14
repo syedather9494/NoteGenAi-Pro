@@ -41,14 +41,14 @@ function AppContent() {
   return (
     <div className="flex flex-col h-full">
       <header className="p-6 border-b">
-        <h1 className="text-3xl font-bold">Settings</h1>
+        <h1 className="text-3xl font-headline">Settings</h1>
         <p className="text-muted-foreground mt-1">Manage your application settings.</p>
       </header>
       <main className="flex-1 overflow-y-auto p-6">
         <div className="max-w-2xl mx-auto space-y-6">
             <Card>
                 <CardHeader>
-                    <CardTitle>Appearance</CardTitle>
+                    <CardTitle className="font-headline">Appearance</CardTitle>
                     <CardDescription>Customize the look and feel of the application.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">

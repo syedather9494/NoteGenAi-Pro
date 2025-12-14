@@ -142,7 +142,7 @@ function AppContent() {
     return (
       <div className="flex-1 overflow-y-auto p-6 space-y-6">
         <div className="flex justify-between items-center">
-          <h1 className="text-3xl font-bold">Your Study Guide</h1>
+          <h1 className="text-3xl font-headline">Your Study Guide</h1>
           <Button variant="outline" onClick={handleNewSummary}>
             <Plus className="mr-2 h-4 w-4" />
             New Study Guide
@@ -151,7 +151,7 @@ function AppContent() {
         
         <Card>
           <CardHeader>
-            <CardTitle className="flex justify-between items-center">
+            <CardTitle className="flex justify-between items-center font-headline">
               <span>Study Guide</span>
               <TooltipProvider>
                 <div className="flex items-center gap-2">
@@ -225,7 +225,7 @@ function AppContent() {
 
         <div>
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-2xl font-bold">Flashcards</h2>
+              <h2 className="text-2xl font-headline">Flashcards</h2>
               <Button onClick={handleGenerateFlashcards} disabled={isGeneratingFlashcards}>
                 {isGeneratingFlashcards ? (
                   <RotateCcw className="mr-2 h-4 w-4 animate-spin" />
@@ -264,7 +264,7 @@ function AppContent() {
       <div className="w-full max-w-2xl p-6">
         <Card className="shadow-lg">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl">PDF Study Guide Generator</CardTitle>
+            <CardTitle className="text-2xl font-headline">PDF Study Guide Generator</CardTitle>
             <CardDescription>
               Upload a PDF to generate a study guide.
             </CardDescription>

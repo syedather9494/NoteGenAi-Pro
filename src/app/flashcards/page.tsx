@@ -81,7 +81,7 @@ function AppContent() {
   return (
     <div className="flex flex-col h-full">
       <header className="p-6 border-b">
-        <h1 className="text-3xl font-bold">Flashcard Generator</h1>
+        <h1 className="text-3xl font-headline">Flashcard Generator</h1>
          <p className="text-muted-foreground mt-1">Create flashcards from any text.</p>
       </header>
 
@@ -90,7 +90,7 @@ function AppContent() {
             <div>
                  <Card className="shadow-lg">
                     <CardHeader>
-                        <CardTitle>Enter Text</CardTitle>
+                        <CardTitle className="font-headline">Enter Text</CardTitle>
                         <CardDescription>
                         Paste the text you want to turn into flashcards.
                         </CardDescription>
@@ -114,7 +114,7 @@ function AppContent() {
                 </Card>
             </div>
             <div>
-                 <h2 className="text-2xl font-bold mb-4">Generated Flashcards</h2>
+                 <h2 className="text-2xl font-headline mb-4">Generated Flashcards</h2>
                 {isGenerating && flashcards.length === 0 && (
                 <div className="text-center text-muted-foreground py-10">
                     <p>Generating flashcards... this may take a moment.</p>

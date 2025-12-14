@@ -12,7 +12,7 @@ export default function LandingPage() {
       </header>
       <main className="flex-1 flex flex-col items-center justify-center text-center p-6">
         <div className="max-w-3xl">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-headline text-foreground">
             Welcome to NoteGenAi PRO
           </h1>
           <p className="mt-4 text-lg sm:text-xl text-muted-foreground">
