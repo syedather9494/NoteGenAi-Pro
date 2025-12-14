@@ -153,7 +153,7 @@ export default function FlashcardsPage() {
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/">
+              <SidebarMenuButton href="/dashboard">
                 <LayoutDashboard className="h-4 w-4" />
                 Dashboard
               </SidebarMenuButton>
